@@ -38,6 +38,36 @@ git branch -M main
 git push -u origin main
 ```
 
+## Authentication Required
+
+The push command requires GitHub authentication. Choose one of these methods:
+
+### Method 1: Personal Access Token (Recommended)
+
+1. Go to GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)
+2. Generate a new token with `repo` scope
+3. Copy the token
+4. When pushing, use the token as your password:
+   ```powershell
+   git push -u origin main
+   # Username: your-github-username
+   # Password: paste-your-token-here
+   ```
+
+### Method 2: SSH Key
+
+1. Generate SSH key: `ssh-keygen -t ed25519 -C "your.email@example.com"`
+2. Add to GitHub: Settings → SSH and GPG keys → New SSH key
+3. Change remote to SSH:
+   ```powershell
+   git remote set-url origin git@github.com:slakshmi232004/movei_explorer.git
+   git push -u origin main
+   ```
+
+### Method 3: GitHub Desktop
+
+Use GitHub Desktop app which handles authentication automatically.
+
 ## Troubleshooting
 
 If you get permission errors:
