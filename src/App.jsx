@@ -1,7 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { Routes, Route, Navigate } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import MovieRow from './components/MovieRow';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import ProtectedRoute from './components/ProtectedRoute';
 import {
   getTrendingMovies,
   getTopRatedMovies,
@@ -12,7 +16,7 @@ import {
   getMoviesByGenre,
 } from './services/tmdb';
 
-function App() {
+function Home() {
   const [trendingMovies, setTrendingMovies] = useState([]);
   const [topRatedMovies, setTopRatedMovies] = useState([]);
   const [popularMovies, setPopularMovies] = useState([]);
@@ -76,14 +80,14 @@ function App() {
 
   if (loading) {
     return (
-      <div className="h-screen bg-netflix-black flex items-center justify-center">
-        <div className="text-white text-2xl">Loading movies...</div>
+      <div className="h-screen bg-bg-light flex items-center justify-center">
+        <div className="text-text-primary text-2xl">Loading movies...</div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-netflix-black">
+    <div className="min-h-screen bg-bg-light">
       <Navbar />
       <Hero />
       
@@ -111,6 +115,24 @@ function App() {
         )}
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <Routes>
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route
+        path="/"
+        element={
+          <ProtectedRoute>
+            <Home />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="*" element={<Navigate to="/register" replace />} />
+    </Routes>
   );
 }
 

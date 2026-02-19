@@ -10,8 +10,8 @@
 
 body {
   font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  background-color: #141414;
-  color: #fff;
+  background-color: #F0F4FF;
+  color: #1E293B;
   overflow-x: hidden;
 }
 
@@ -22,16 +22,16 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #141414;
+  background: #F0F4FF;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
+  background: #6366F1;
   border-radius: 5px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: #4F46E5;
 }
 
 /* Hide scrollbar for movie rows */
