@@ -1,0 +1,22 @@
+# Render deployment configuration for backend
+services:
+  - type: web
+    name: movie-explorer-backend
+    env: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: DB_HOST
+        value: mysql-38d40bfd-slakshmi-92c7.b.aivencloud.com
+      - key: DB_USER
+        value: avnadmin
+      - key: DB_PASSWORD
+        value: AVNS_GpbmmzqC-0sku2EBj4e
+      - key: DB_NAME
+        value: defaultdb
+      - key: DB_PORT
+        value: 14184
+      - key: PORT
+        value: 5000
+      - key: SSL_REJECT_UNAUTHORIZED
+        value: false
