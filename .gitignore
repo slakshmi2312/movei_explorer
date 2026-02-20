@@ -12,11 +12,16 @@ dist
 dist-ssr
 *.local
 
-# Environment variables
+# Environment variables - NEVER COMMIT THESE
 .env
 .env.local
 .env.production
+.env.development
+.env.test
+*.env
 backend/.env
+.env.*
+!.env.example
 
 # Editor directories and files
 .vscode/*
